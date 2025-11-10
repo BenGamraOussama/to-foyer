@@ -2,36 +2,48 @@ package tn.esprit.tpfoyer.RestController;
 
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
+import tn.esprit.tpfoyer.dto.UniversiteDTO;
 import tn.esprit.tpfoyer.entity.Universite;
+import tn.esprit.tpfoyer.mapper.UniversiteMapperMS;
 import tn.esprit.tpfoyer.service.IUniversiteService;
 
 import java.util.List;
 
+/**
+ * Contrôleur REST pour la gestion des Universités avec DTOs
+ */
 @RestController
 @AllArgsConstructor
 @RequestMapping("/universite")
 public class UniversiteController {
 
     private final IUniversiteService universiteService;
+    private final UniversiteMapperMS universiteMapperMS;
 
     @GetMapping
-    public List<Universite> getUniversites() {
-        return universiteService.findAllUniversites();
+    public List<UniversiteDTO> getUniversites() {
+        List<Universite> universites = universiteService.findAllUniversites();
+        return universiteMapperMS.toDTOList(universites);
     }
 
     @GetMapping("/{universite-id}")
-    public Universite findUniversiteById(@PathVariable("universite-id") Long idUniversite) {
-        return universiteService.findUniversite(idUniversite);
+    public UniversiteDTO findUniversiteById(@PathVariable("universite-id") Long idUniversite) {
+        Universite universite = universiteService.findUniversite(idUniversite);
+        return universiteMapperMS.toDTO(universite);
     }
 
     @PostMapping
-    public Universite addUniversite(@RequestBody Universite universite) {
-        return universiteService.addOrUpdateUniversite(universite);
+    public UniversiteDTO addUniversite(@RequestBody UniversiteDTO universiteDTO) {
+        Universite universite = universiteMapperMS.toEntity(universiteDTO);
+        Universite savedUniversite = universiteService.addOrUpdateUniversite(universite);
+        return universiteMapperMS.toDTO(savedUniversite);
     }
 
     @PutMapping
-    public Universite updateUniversite(@RequestBody Universite universite) {
-        return universiteService.addOrUpdateUniversite(universite);
+    public UniversiteDTO updateUniversite(@RequestBody UniversiteDTO universiteDTO) {
+        Universite universite = universiteMapperMS.toEntity(universiteDTO);
+        Universite updatedUniversite = universiteService.addOrUpdateUniversite(universite);
+        return universiteMapperMS.toDTO(updatedUniversite);
     }
 
     @DeleteMapping("/{universite-id}")

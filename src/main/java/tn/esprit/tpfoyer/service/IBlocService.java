@@ -8,4 +8,6 @@ public interface IBlocService {
     Bloc findBloc(Long idBloc);
     Bloc addOrUpdateBloc(Bloc bloc);
     void removeBloc(Long idBloc);
+    void affecterChambreABloc(Long idChambre, Long idBloc);
+    void desaffecterChambreDeBloc(Long idChambre, Long idBloc);
 }

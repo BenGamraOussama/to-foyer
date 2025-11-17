@@ -3,7 +3,9 @@ package tn.esprit.tpfoyer.service;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.tpfoyer.entity.Bloc;
+import tn.esprit.tpfoyer.entity.Chambre;
 import tn.esprit.tpfoyer.repository.BlocRepository;
+import tn.esprit.tpfoyer.repository.ChambreRepository;
 
 import java.util.List;
 
@@ -12,6 +14,7 @@ import java.util.List;
 public class BlocServiceImpl implements IBlocService {
 
     final BlocRepository blocRepository;
+    final ChambreRepository chambreRepository;
 
     @Override
     public List<Bloc> findAllBlocs() { return blocRepository.findAll(); }
@@ -27,5 +30,25 @@ public class BlocServiceImpl implements IBlocService {
     @Override
     public void removeBloc(Long idBloc) {
         blocRepository.deleteById(idBloc);
+    }
+
+    @Override
+    public void affecterChambreABloc(Long idChambre, Long idBloc) {
+        Bloc bloc = blocRepository.findById(idBloc).orElse(null);
+        Chambre chambre = chambreRepository.findById(idChambre).orElse(null);
+        if (bloc != null && chambre != null) {
+            chambre.setBloc(bloc);
+            chambreRepository.save(chambre);
+        }
+    }
+
+    @Override
+    public void desaffecterChambreDeBloc(Long idChambre, Long idBloc) {
+        Bloc bloc = blocRepository.findById(idBloc).orElse(null);
+        Chambre chambre = chambreRepository.findById(idChambre).orElse(null);
+        if (bloc != null && chambre != null && bloc.equals(chambre.getBloc())) {
+            chambre.setBloc(null);
+            chambreRepository.save(chambre);
+        }
     }
 }

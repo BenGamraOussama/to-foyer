@@ -50,4 +50,13 @@ public class EtudiantController {
     public void removeEtudiant(@PathVariable("etudiant-id") Long idEtudiant) {
         etudiantService.removeEtudiant(idEtudiant);
     }
+
+    /**
+     * Désaffecte la chambre d'un étudiant
+     * Exemple: DELETE /etudiant/{etudiant-id}/chambre/{chambre-id}
+     */
+    @DeleteMapping("/{etudiant-id}/chambre/{chambre-id}")
+    public void desaffecterChambreDeEtudiant(@PathVariable("etudiant-id") Long idEtudiant, @PathVariable("chambre-id") Long idChambre) {
+        etudiantService.desaffecterChambreDeEtudiant(idEtudiant, idChambre);
+    }
 }

@@ -50,4 +50,9 @@ public class UniversiteController {
     public void removeUniversite(@PathVariable("universite-id") Long idUniversite) {
         universiteService.removeUniversite(idUniversite);
     }
+
+    @PutMapping("/{universite-id}/foyer/{foyer-id}")
+    public void affecterFoyerAUniversite(@PathVariable("universite-id") Long idUniversite, @PathVariable("foyer-id") Long idFoyer) {
+        universiteService.affecterFoyerAUniversite(idFoyer, idUniversite);
+    }
 }

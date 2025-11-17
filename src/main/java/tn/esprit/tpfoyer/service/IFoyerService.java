@@ -8,4 +8,5 @@ public interface IFoyerService {
     Foyer findFoyer(Long idFoyer);
     Foyer addOrUpdateFoyer(Foyer foyer);
     void removeFoyer(Long idFoyer);
+    void affecterBlocAFoyer(Long idBloc, Long idFoyer);
 }

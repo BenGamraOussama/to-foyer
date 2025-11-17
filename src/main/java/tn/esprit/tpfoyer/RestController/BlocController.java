@@ -85,4 +85,22 @@ public class BlocController {
     public void removeBloc(@PathVariable("bloc-id") Long idBloc) {
         blocService.removeBloc(idBloc);
     }
+
+    /**
+     * Affecte une chambre à un bloc
+     * Exemple: PUT /bloc/1/chambre/10
+     */
+    @PutMapping("/{bloc-id}/chambre/{chambre-id}")
+    public void affecterChambreABloc(@PathVariable("bloc-id") Long idBloc, @PathVariable("chambre-id") Long idChambre) {
+        blocService.affecterChambreABloc(idChambre, idBloc);
+    }
+
+    /**
+     * Désaffecte une chambre d'un bloc
+     * Exemple: DELETE /bloc/{bloc-id}/chambre/{chambre-id}
+     */
+    @DeleteMapping("/{bloc-id}/chambre/{chambre-id}")
+    public void desaffecterChambreDeBloc(@PathVariable("bloc-id") Long idBloc, @PathVariable("chambre-id") Long idChambre) {
+        blocService.desaffecterChambreDeBloc(idChambre, idBloc);
+    }
 }

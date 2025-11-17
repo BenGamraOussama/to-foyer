@@ -31,4 +31,7 @@ public class Etudiant {
 
     @ManyToMany(mappedBy = "etudiants")
     Set<Reservation> reservations;
+
+    @ManyToOne
+    Chambre chambre;
 }

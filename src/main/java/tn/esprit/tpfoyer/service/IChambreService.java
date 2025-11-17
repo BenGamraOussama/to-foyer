@@ -8,4 +8,6 @@ public interface IChambreService {
     Chambre findChambre(Long idChambre);
     Chambre addOrUpdateChambre(Chambre chambre);
     void removeChambre(Long idChambre);
+    void affecterEtudiantAChambre(Long idEtudiant, Long idChambre);
+    void desaffecterEtudiantDeChambre(Long idEtudiant, Long idChambre);
 }

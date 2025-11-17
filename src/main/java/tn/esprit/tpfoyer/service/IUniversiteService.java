@@ -8,4 +8,5 @@ public interface IUniversiteService {
     Universite findUniversite(Long idUniversite);
     Universite addOrUpdateUniversite(Universite universite);
     void removeUniversite(Long idUniversite);
+    void affecterFoyerAUniversite(Long idFoyer, Long idUniversite);
 }

@@ -3,7 +3,9 @@ package tn.esprit.tpfoyer.service;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.tpfoyer.entity.Etudiant;
+import tn.esprit.tpfoyer.entity.Chambre;
 import tn.esprit.tpfoyer.repository.EtudiantRepository;
+import tn.esprit.tpfoyer.repository.ChambreRepository;
 
 import java.util.List;
 
@@ -12,6 +14,7 @@ import java.util.List;
 public class EtudiantServiceImpl implements IEtudiantService {
 
     final EtudiantRepository etudiantRepository;
+    final ChambreRepository chambreRepository;
 
     @Override
     public List<Etudiant> findAllEtudiants() {
@@ -31,5 +34,15 @@ public class EtudiantServiceImpl implements IEtudiantService {
     @Override
     public void removeEtudiant(Long idEtudiant) {
         etudiantRepository.deleteById(idEtudiant);
+    }
+
+    @Override
+    public void desaffecterChambreDeEtudiant(Long idEtudiant, Long idChambre) {
+        Etudiant etudiant = etudiantRepository.findById(idEtudiant).orElse(null);
+        Chambre chambre = chambreRepository.findById(idChambre).orElse(null);
+        if (etudiant != null && chambre != null && chambre.equals(etudiant.getChambre())) {
+            etudiant.setChambre(null);
+            etudiantRepository.save(etudiant);
+        }
     }
 }

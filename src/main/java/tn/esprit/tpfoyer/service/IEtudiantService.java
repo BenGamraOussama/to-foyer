@@ -8,4 +8,5 @@ public interface IEtudiantService {
     Etudiant findEtudiant(Long idEtudiant);
     Etudiant addOrUpdateEtudiant(Etudiant etudiant);
     void removeEtudiant(Long idEtudiant);
+    void desaffecterChambreDeEtudiant(Long idEtudiant, Long idChambre);
 }

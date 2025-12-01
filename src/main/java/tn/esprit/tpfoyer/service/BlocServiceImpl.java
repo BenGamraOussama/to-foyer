@@ -51,4 +51,20 @@ public class BlocServiceImpl implements IBlocService {
             chambreRepository.save(chambre);
         }
     }
+
+    public List<Bloc> findBlocsNotAssigned() {
+        return blocRepository.findByFoyerIsNull();
+    }
+
+    public List<Bloc> findBlocsWithCapacityGreaterThan(Long capacite) {
+        return blocRepository.findByCapaciteBlocGreaterThan(capacite);
+    }
+
+    public List<Bloc> findBlocsNameStartsWith(String prefix) {
+        return blocRepository.findByNomBlocStartingWith(prefix);
+    }
+
+    public List<Bloc> findBlocsNameStartsWithAndCapacityGreaterThan(String prefix, Long capacite) {
+        return blocRepository.findByNomBlocStartingWithAndCapaciteBlocGreaterThan(prefix, capacite);
+    }
 }

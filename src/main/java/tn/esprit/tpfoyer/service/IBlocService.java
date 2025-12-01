@@ -10,4 +10,8 @@ public interface IBlocService {
     void removeBloc(Long idBloc);
     void affecterChambreABloc(Long idChambre, Long idBloc);
     void desaffecterChambreDeBloc(Long idChambre, Long idBloc);
+    List<Bloc> findBlocsNotAssigned();
+    List<Bloc> findBlocsWithCapacityGreaterThan(Long capacite);
+    List<Bloc> findBlocsNameStartsWith(String prefix);
+    List<Bloc> findBlocsNameStartsWithAndCapacityGreaterThan(String prefix, Long capacite);
 }

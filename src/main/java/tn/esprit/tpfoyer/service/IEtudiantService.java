@@ -9,4 +9,6 @@ public interface IEtudiantService {
     Etudiant addOrUpdateEtudiant(Etudiant etudiant);
     void removeEtudiant(Long idEtudiant);
     void desaffecterChambreDeEtudiant(Long idEtudiant, Long idChambre);
+
+    List<Etudiant> findEtudiantsByCin(Long cin);
 }

@@ -45,4 +45,9 @@ public class EtudiantServiceImpl implements IEtudiantService {
             etudiantRepository.save(etudiant);
         }
     }
+
+    @Override
+    public List<Etudiant> findEtudiantsByCin(Long cin) {
+        return etudiantRepository.findEtudiantsByCin(cin);
+    }
 }

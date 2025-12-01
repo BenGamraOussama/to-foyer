@@ -59,4 +59,10 @@ public class EtudiantController {
     public void desaffecterChambreDeEtudiant(@PathVariable("etudiant-id") Long idEtudiant, @PathVariable("chambre-id") Long idChambre) {
         etudiantService.desaffecterChambreDeEtudiant(idEtudiant, idChambre);
     }
+
+    @GetMapping("/cin/{cin}")
+    public List<EtudiantDTO> findEtudiantsByCin(@PathVariable("cin") Long cin) {
+        List<Etudiant> etudiants = etudiantService.findEtudiantsByCin(cin);
+        return etudiantMapperMS.toDTOList(etudiants);
+    }
 }

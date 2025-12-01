@@ -43,6 +43,30 @@ public class BlocController {
         return BlocMapper.toDTO(bloc); // Utilisation du mapper manuel
     }
 
+    @GetMapping("/unassigned")
+    public List<BlocDTO> getUnassignedBlocs() {
+        List<Bloc> blocs = blocService.findBlocsNotAssigned();
+        return blocMapperMS.toDTOList(blocs);
+    }
+
+    @GetMapping("/capacity/greaterThan/{capacite}")
+    public List<BlocDTO> getBlocsWithCapacityGreaterThan(@PathVariable("capacite") Long capacite) {
+        List<Bloc> blocs = blocService.findBlocsWithCapacityGreaterThan(capacite);
+        return blocMapperMS.toDTOList(blocs);
+    }
+
+    @GetMapping("/name/startsWith/{prefix}")
+    public List<BlocDTO> getBlocsNameStartsWith(@PathVariable("prefix") String prefix) {
+        List<Bloc> blocs = blocService.findBlocsNameStartsWith(prefix);
+        return blocMapperMS.toDTOList(blocs);
+    }
+
+    @GetMapping("/name/{prefix}/capacity/greaterThan/{capacite}")
+    public List<BlocDTO> getBlocsNameStartsWithAndCapacityGreaterThan(@PathVariable("prefix") String prefix, @PathVariable("capacite") Long capacite) {
+        List<Bloc> blocs = blocService.findBlocsNameStartsWithAndCapacityGreaterThan(prefix, capacite);
+        return blocMapperMS.toDTOList(blocs);
+    }
+
     /**
      * Ajoute un nouveau bloc (avec MapStruct)
      * Exemple: POST /bloc
